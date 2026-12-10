@@ -1,0 +1,82 @@
+# ============================================================
+#  Custom Swords - config.yml
+#  After editing, run /customsword reload
+#  NOTE: damage, attack-speed, names and lore are baked into the item
+#  when it is given, so re-give swords after changing those.
+#  Cooldowns, chances, distances and effects apply instantly.
+# ============================================================
+# Time values are in seconds. Damage values are in half-hearts (2.0 = 1 heart).
+
+swords:
+  dash:
+    display-name: "Dash Sword"
+    damage: 8.0            # total melee damage (vanilla netherite sword = 8.0)
+    attack-speed: 1.6      # vanilla netherite sword = 1.6
+    cooldown: 30           # seconds
+    distance: 20           # blocks dashed forward (stops at walls)
+    lore:
+      - "&7Crouch + Right Click to dash forward."
+  bolt:
+    display-name: "Bolt Sword"
+    damage: 8.0
+    attack-speed: 1.6
+    chance: 15             # percent chance on hit
+    bolt-damage: 3.0       # 3.0 = 1.5 hearts, ignores armor
+    lore:
+      - "&7Chance to strike lightning on hit."
+  heart:
+    display-name: "Heart Grabber Sword"
+    damage: 8.0
+    attack-speed: 1.6
+    chance: 15             # percent chance on hit
+    steal-amount: 2.0      # 2.0 = 1 heart taken from victim and healed to you
+    lore:
+      - "&7Chance to steal a heart on hit."
+  void:
+    display-name: "Void Sword"
+    damage: 8.0
+    attack-speed: 1.6
+    cooldown: 45           # seconds (starts when you activate it)
+    armed-timeout: 0       # seconds the charge lasts if you don't hit anyone (0 = until you hit)
+    slowness-level: 2      # Slowness II
+    slowness-duration: 5
+    blindness-duration: 5
+    no-crit-duration: 5    # victim cannot crit anyone for this long
+    crit-multiplier: 1.5   # vanilla crit multiplier, used to cancel crits
+    lore:
+      - "&7Crouch + Right Click to charge."
+      - "&7Your next hit blinds and slows."
+
+ritual:
+  duration-seconds: 900          # 15 minutes
+  give-sword: drop               # drop = sword drops on the crafting table when the ritual ends (anyone can take it)
+                                 # end = goes straight to the crafter when it ends, start = crafter gets it right away
+  bossbar-title: "{sword} - {x}, {y}, {z} - {dimension} - {time}"   # also {world}
+  bossbar-colors:                # PINK BLUE RED GREEN YELLOW PURPLE WHITE (Minecraft has no black bar)
+    dash: GREEN
+    bolt: YELLOW
+    heart: RED
+    void: PURPLE
+
+messages:
+  given: "&aGave &f{sword} &ato &f{player}&a."
+  received: "&aYou received a &f{sword}&a."
+  on-cooldown: "&cOn cooldown: {seconds}s"
+  dash-blocked: "&cNo room to dash!"
+  void-armed: "&8Void Sword charged. Your next hit will strike."
+  void-already-armed: "&8Void Sword is already charged."
+  no-permission: "&cYou don't have permission."
+  player-not-found: "&cPlayer not found."
+  unknown-sword: "&cUnknown sword. Use: dash, bolt, heart, void."
+  usage: "&cUsage: /customsword give <player> <dash|bolt|heart|void> | /customsword reload"
+  reloaded: "&aConfig reloaded."
+  ritual-started: "&6A ritual has started for the {sword}"
+  ritual-coordinates: "&eCrafting table: &fX: {x}  Y: {y}  Z: {z} &7({dimension})"
+  ritual-dropped: "&6The {sword} has dropped at the crafting table: &fX: {x}  Y: {y}  Z: {z} &7({dimension})"
+  ritual-ended: "&7The ritual for the {sword} has ended."
+  ritual-locked: "&cA ritual is already in progress"
+  sword-ready: "&aYour &f{sword} &ais ready and has been added to your inventory."
+  recipe-saved: "&aSaved the recipe for the &f{sword}&a."
+  recipe-empty: "&cThe grid was empty, nothing was saved."
+  recipe-conflict: "&cThat is the same recipe as the {other}, nothing was saved."
+  edit-hint: "&7Click items from your inventory into the grid (they are copied, not taken). Close the table to save."

@@ -1,0 +1,26 @@
+name: CustomSwords
+version: ${project.version}
+main: com.customswords.CustomSwords
+api-version: '1.21'
+description: Dash, Bolt, Heart Grabber and Void swords.
+commands:
+  customsword:
+    description: Give custom swords or reload the config.
+    usage: /customsword give <player> <dash|bolt|heart|void>
+    aliases: [customswords, cs]
+    permission: customswords.admin
+  customswordrecipes:
+    description: View the sword recipes.
+    usage: /customswordrecipes
+    permission: customswords.recipes
+  editcustomswordrecipes:
+    description: Edit the sword recipes.
+    usage: /editcustomswordrecipes
+    permission: customswords.admin
+permissions:
+  customswords.recipes:
+    description: View sword recipes
+    default: true
+  customswords.admin:
+    description: Use /customsword
+    default: op
